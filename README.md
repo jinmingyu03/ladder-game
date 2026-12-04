@@ -1,9 +1,16 @@
 # 🪜 두근두근 사다리타기 게임 (Python Flask Ladder Game)
 
-Python **Flask** 백엔드와 HTML5 Canvas, Web Audio API를 활용해 만든 인터랙티브 **사다리타기 웹 게임**입니다.  
-VS Code에서 바로 실행할 수 있으며, **GitHub** 업로드 및 **Vercel** 서버리스 배포에 최적화되어 있습니다.
+Python **Flask** 백엔드와 HTML5 Canvas, Web Audio API를 활용해 만든 인터랙티브 **사다리타기 웹 게임**입니다. 참여자 인원수(2~10명)와 각 이름·도착 결과를 자유롭게 입력하고, 사다리 경로 애니메이션과 함께 최종 결정 팝업창·팡파레 이미지·음향·폭죽 효과를 즐길 수 있습니다.
+
+![두근두근 사다리타기 대표 화면](https://raw.githubusercontent.com/jinmingyu03/ladder-game/main/public/images/preview-popup.png)
 
 > 🔗 **배포 URL**: *(Vercel 배포 완료 후 `https://your-project.vercel.app` 주소를 이곳에 입력해 주세요)*
+
+---
+
+## 🖼️ 실행 화면 미리보기
+
+![사다리타기 게임 보드 화면](https://raw.githubusercontent.com/jinmingyu03/ladder-game/main/public/images/preview-board.png)
 
 ---
 
