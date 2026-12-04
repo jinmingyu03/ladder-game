@@ -41,12 +41,10 @@ VS Code에서 바로 실행할 수 있으며, **GitHub** 업로드 및 **Vercel*
 
 ```text
 ladder-game/
-├── app.py                   # Flask 메인 서버 및 사다리 생성/경로 계산 알고리즘
-├── api/
-│   └── index.py             # Vercel 서버리스 배포용 진입점
+├── app.py                   # Flask 메인 서버 및 사다리 생성/경로 계산 알고리즘 (Vercel Zero-Config 진입점)
 ├── templates/
 │   └── index.html           # 사다리 게임 메인 화면 & 최종 결정 팝업 모달
-├── static/
+├── public/
 │   ├── style.css            # 반응형 UI 스타일 및 팝업/팡파레 애니메이션
 │   ├── script.js            # 사다리 Canvas 애니메이션, Web Audio 음향, 컨페티 폭죽
 │   └── images/
@@ -54,7 +52,6 @@ ladder-game/
 ├── .vscode/
 │   └── launch.json          # VS Code F5 원클릭 디버그/실행 설정
 ├── requirements.txt         # Python 패키지 의존성 (Flask)
-├── vercel.json              # Vercel 라우팅 설정
 ├── .gitignore               # Git 제외 파일 목록
 └── README.md                # 프로젝트 설명서
 ```

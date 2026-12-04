@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <!-- 전체 화면 팡파레 폭죽(컨페티) 캔버스 -->
@@ -120,7 +120,7 @@
         <div class="fanfare-glow"></div>
         <img
           id="fanfareImage"
-          src="{{ url_for('static', filename='images/fanfare.svg') }}"
+          src="/images/fanfare.svg"
           alt="축하 팡파레 이미지"
           class="fanfare-img"
         />
@@ -138,6 +138,6 @@
     </div>
   </div>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
