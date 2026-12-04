@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE66D"/>
+      <stop offset="50%" stop-color="#FFB703"/>
+      <stop offset="100%" stop-color="#FB8500"/>
+    </linearGradient>
+    <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B9D"/>
+      <stop offset="100%" stop-color="#FF2E63"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#56CCF2"/>
+      <stop offset="100%" stop-color="#2F80ED"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- 배경 방사형 후광 -->
+  <circle cx="160" cy="105" r="78" fill="#FFF3C4" opacity="0.55"/>
+  <circle cx="160" cy="105" r="56" fill="#FFE58F" opacity="0.55"/>
+
+  <!-- 왼쪽 팡파레 트럼펫 / 파티폭죽 -->
+  <g transform="translate(26, 98) rotate(-28)">
+    <polygon points="0,32 58,4 58,52" fill="url(#goldGrad)" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="28" rx="10" ry="24" fill="#FFF1A8" stroke="#D97706" stroke-width="3"/>
+    <path d="M16,24 L26,40 M32,16 L44,44" stroke="#FF2E63" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 오른쪽 팡파레 트럼펫 / 파티폭죽 -->
+  <g transform="translate(294, 98) scale(-1, 1) rotate(-28)">
+    <polygon points="0,32 58,4 58,52" fill="url(#goldGrad)" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="28" rx="10" ry="24" fill="#FFF1A8" stroke="#D97706" stroke-width="3"/>
+    <path d="M16,24 L26,40 M32,16 L44,44" stroke="#2F80ED" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 중앙 황금 트로피 / 왕관 메달 -->
+  <g transform="translate(115, 58)" filter="url(#softGlow)">
+    <!-- 트로피 손잡이 -->
+    <path d="M16,22 C0,22 0,50 20,52" stroke="#F59E0B" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M74,22 C90,22 90,50 70,52" stroke="#F59E0B" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 트로피 컵 -->
+    <path d="M18,12 L72,12 L66,52 C64,66 56,74 45,74 C34,74 26,66 24,52 Z" fill="url(#goldGrad)" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    <!-- 하이라이트 -->
+    <path d="M28,20 L32,52" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <!-- 기둥 및 받침 -->
+    <rect x="39" y="73" width="12" height="18" fill="#F59E0B" stroke="#D97706" stroke-width="2.5"/>
+    <rect x="24" y="89" width="42" height="12" rx="5" fill="#B45309"/>
+    <rect x="28" y="86" width="34" height="6" rx="3" fill="#FBBF24"/>
+    <!-- 중앙 별 -->
+    <polygon points="45,24 49,35 61,35 51,42 55,53 45,46 35,53 39,42 29,35 41,35" fill="#FFFBEB"/>
+  </g>
+
+  <!-- 터져 나오는 리본 곡선 -->
+  <path d="M96,86 C106,52 126,38 144,24" stroke="url(#pinkGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M224,86 C214,52 194,38 176,24" stroke="url(#cyanGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M104,102 C118,76 122,64 132,48" stroke="url(#purpleGrad)" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+  <path d="M216,102 C202,76 198,64 188,48" stroke="#10B981" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+
+  <!-- 반짝이는 별 & 색종이 조각 -->
+  <polygon points="160,12 164,23 175,27 164,31 160,42 156,31 145,27 156,23" fill="#FFB703"/>
+  <polygon points="78,40 81,47 88,50 81,53 78,60 75,53 68,50 75,47" fill="#FF2E63"/>
+  <polygon points="242,40 245,47 252,50 245,53 242,60 239,53 232,50 239,47" fill="#2F80ED"/>
+  <polygon points="116,18 118,23 123,25 118,27 116,32 114,27 109,25 114,23" fill="#A855F7"/>
+  <polygon points="204,18 206,23 211,25 206,27 204,32 202,27 197,25 202,23" fill="#10B981"/>
+
+  <rect x="92" y="54" width="10" height="6" rx="2" fill="#FF6B9D" transform="rotate(-35 92 54)"/>
+  <rect x="220" y="52" width="10" height="6" rx="2" fill="#38BDF8" transform="rotate(30 220 52)"/>
+  <rect x="132" y="34" width="8" height="8" rx="2" fill="#34D399" transform="rotate(20 132 34)"/>
+  <rect x="184" y="32" width="8" height="8" rx="2" fill="#F472B6" transform="rotate(-25 184 32)"/>
+  <circle cx="62" cy="74" r="5" fill="#FBBF24"/>
+  <circle cx="258" cy="74" r="5" fill="#A855F7"/>
+  <circle cx="108" cy="146" r="4" fill="#38BDF8"/>
+  <circle cx="212" cy="146" r="4" fill="#FB7185"/>
+</svg>

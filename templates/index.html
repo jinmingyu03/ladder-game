@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사다리타기 게임 | Python Flask Ladder Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- 전체 화면 팡파레 폭죽(컨페티) 캔버스 -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- 상단 헤더 -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">PYTHON FLASK</span>
+        <h1>🪜 두근두근 사다리타기</h1>
+        <p class="subtitle">참여자 수와 이름을 입력하고, 운명의 결과를 팡파레와 함께 확인하세요!</p>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="btn btn-ghost" type="button" aria-pressed="true">
+          🔊 음향 ON
+        </button>
+      </div>
+    </header>
+
+    <!-- 1단계: 참여자 및 결과 설정 패널 -->
+    <section id="setupSection" class="card setup-card">
+      <div class="setup-top-bar">
+        <div class="control-group">
+          <label for="playerCountInput" class="control-label">참여자 인원수 (2~10명)</label>
+          <div class="stepper">
+            <button id="decreaseBtn" class="stepper-btn" type="button" aria-label="인원 줄이기">−</button>
+            <input id="playerCountInput" type="number" min="2" max="10" value="4" />
+            <button id="increaseBtn" class="stepper-btn" type="button" aria-label="인원 늘리기">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="densitySelect" class="control-label">사다리 복잡도</label>
+          <select id="densitySelect" class="select-input">
+            <option value="easy">쉬움 (가로선 적음)</option>
+            <option value="normal" selected>보통 (기본 추천)</option>
+            <option value="hard">복잡 (가로선 많음)</option>
+          </select>
+        </div>
+
+        <div class="control-group preset-group">
+          <span class="control-label">빠른 예시 채우기</span>
+          <div class="preset-buttons">
+            <button class="btn btn-chip" type="button" data-preset="winner">🎉 당첨 1명</button>
+            <button class="btn btn-chip" type="button" data-preset="lunch">🍜 점심 메뉴</button>
+            <button class="btn btn-chip" type="button" data-preset="penalty">☕ 커피 내기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inputs-grid-header">
+        <span>👤 참여자 이름 &amp; 🎯 도착 결과 입력</span>
+        <span class="hint-text">비워두면 기본 이름이 자동으로 채워집니다</span>
+      </div>
+
+      <!-- 인원수에 따라 JS가 동적으로 생성하는 입력 카드 -->
+      <div id="entriesContainer" class="entries-grid"></div>
+
+      <div class="setup-footer">
+        <button id="startGameBtn" class="btn btn-primary btn-lg" type="button">
+          🚀 사다리 생성하고 게임 시작!
+        </button>
+      </div>
+    </section>
+
+    <!-- 2단계: 사다리 게임 실행 보드 -->
+    <section id="gameSection" class="card game-card hidden">
+      <div class="game-toolbar">
+        <div class="game-guide">
+          <span class="pulse-dot"></span>
+          <span id="gameStatusText">상단 참여자 이름을 클릭하면 사다리를 타고 내려갑니다!</span>
+        </div>
+        <div class="game-actions">
+          <button id="revealAllBtn" class="btn btn-accent" type="button">✨ 전체 결과 한 번에 보기</button>
+          <button id="reshuffleBtn" class="btn btn-secondary" type="button">🔀 사다리 다시 섞기</button>
+          <button id="backToSetupBtn" class="btn btn-ghost" type="button">⚙️ 인원/이름 수정</button>
+        </div>
+      </div>
+
+      <div class="ladder-board-scroll">
+        <div class="ladder-board-inner" id="ladderBoardInner">
+          <!-- 상단 참여자 출발 버튼들 -->
+          <div id="playersRow" class="slots-row players-row"></div>
+
+          <!-- 사다리 캔버스 -->
+          <div class="canvas-wrapper">
+            <canvas id="ladderCanvas"></canvas>
+          </div>
+
+          <!-- 하단 결과 도착 박스들 -->
+          <div id="resultsRow" class="slots-row results-row"></div>
+        </div>
+      </div>
+
+      <!-- 실시간 확인된 결과 요약 바 -->
+      <div id="summaryPanel" class="summary-panel hidden">
+        <h3>📋 확인된 결과 현황</h3>
+        <div id="summaryList" class="summary-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 최종 결정 팝업 모달 (음향 + 팡파레 이미지 + 결과 표시) -->
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModalX" class="modal-close-x" type="button" aria-label="팝업 닫기">✕</button>
+
+      <div class="fanfare-stage">
+        <div class="fanfare-glow"></div>
+        <img
+          id="fanfareImage"
+          src="{{ url_for('static', filename='images/fanfare.svg') }}"
+          alt="축하 팡파레 이미지"
+          class="fanfare-img"
+        />
+      </div>
+
+      <span class="modal-badge">🎊 최종 결정 완료!</span>
+      <h2 id="modalTitle" class="modal-title">결과가 결정되었습니다!</h2>
+
+      <div id="modalContent" class="modal-content"></div>
+
+      <div class="modal-actions">
+        <button id="replayFanfareBtn" class="btn btn-secondary" type="button">🎺 팡파레 다시 울리기</button>
+        <button id="closeModalBtn" class="btn btn-primary" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
